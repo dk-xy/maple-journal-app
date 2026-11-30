@@ -7,21 +7,20 @@
     >
       <div class="difficulty-frequency-label">{{ cat.label }}</div>
 
-      <!-- Single difficulty in category: Checkmark + Capsule -->
-      <div v-if="cat.difficulties.length === 1" class="boss-difficulty-selector">
-        <label 
-          :class="['difficulty-capsule', cat.difficulties[0].DifficultyName]" 
-          :for="`${bossId}-${cat.label}-${cat.difficulties[0].DifficultyName}`"
-        >
+      <!-- Single difficulty in category: Capsule + Badge Toggle (No Checkbox) -->
+      <button
+        v-if="cat.difficulties.length === 1"
+        type="button"
+        class="boss-difficulty-selector single-toggle"
+        :class="{ 'is-active': cat.difficulties[0].isActive }"
+        @click="toggleSingle(cat.difficulties[0])"
+        :title="`Toggle ${cat.difficulties[0].DifficultyName}`"
+      >
+        <span :class="['difficulty-capsule', cat.difficulties[0].isActive ? cat.difficulties[0].DifficultyName : 'none-capsule']">
           {{ cat.difficulties[0].DifficultyName }}
-        </label>
-        <input 
-          :id="`${bossId}-${cat.label}-${cat.difficulties[0].DifficultyName}`" 
-          type="checkbox" 
-          :checked="cat.difficulties[0].isActive" 
-          @change="toggleSingle(cat.difficulties[0])" 
-        />
-      </div>
+        </span>
+        <CompletionBadge :completed="cat.difficulties[0].isActive" variant="dark" />
+      </button>
 
       <!-- Multiple difficulties in category: Mini List Dropdown -->
       <div v-else class="difficulty-dropdown" :class="{ 'is-open': openDropdown === cat.label }">
@@ -74,6 +73,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import Icon from '../../Icon.vue'
+import CompletionBadge from '../../CompletionBadge.vue'
 
 const props = defineProps({
   difficulties: {
@@ -202,18 +202,20 @@ onUnmounted(() => {
 
 .boss-difficulty-selector {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   background-color: rgba(0, 0, 0, 0.77);
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25) inset;
-  padding: 2px 8px 2px 2px;
+  padding: 2px 6px 2px 2px;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: border-color 0.15s ease-in-out, background-color 0.15s ease-in-out;
 }
 
-.boss-difficulty-selector input[type="checkbox"] {
-  cursor: pointer;
-  accent-color: var(--blue-accent);
+.boss-difficulty-selector:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(0, 0, 0, 0.88);
 }
 
 .difficulty-capsule {

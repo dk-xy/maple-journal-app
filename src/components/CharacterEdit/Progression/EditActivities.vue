@@ -119,4 +119,8 @@ function toggleValue() {
     background-color: var(--elev-1);
     box-sizing: border-box;
 }
+
+.Activity .activity-label {
+    color: var(--dark-brown);
+}
 </style>
