@@ -4,6 +4,50 @@ const questAssets = import.meta.glob('../assets/images/quests/*.{webp,png}', { e
 const bossAssets = import.meta.glob('../assets/images/resizedBosses/*.webp', { eager: true, import: 'default' })
 const serverIconAssets = import.meta.glob('../assets/icons/servers/*.png', { eager: true, import: 'default' })
 const etcAssets = import.meta.glob('../assets/images/etc/*.{webp,png}', { eager: true, import: 'default' })
+const classIconAssets = import.meta.glob('../assets/images/classes/*.gif', { eager: true, import: 'default' })
+
+const CLASS_BRANCH_FALLBACK = {
+  hero: 'warrior',
+  paladin: 'warrior',
+  'dark knight': 'warrior',
+  'dawn warrior': 'warrior',
+  adele: 'warrior',
+  ren: 'warrior',
+  'fire/poison mage': 'magician',
+  'ice/lightning mage': 'magician',
+  bishop: 'magician',
+  'blaze wizard': 'magician',
+  illium: 'magician',
+  lynn: 'magician',
+  bowmaster: 'bowman',
+  marksman: 'bowman',
+  'wind archer': 'bowman',
+  'night lord': 'thief',
+  shadower: 'thief',
+  'night walker': 'thief',
+  khali: 'thief',
+  buccaneer: 'pirate',
+  corsair: 'pirate',
+  cannoneer: 'pirate',
+  'thunder breaker': 'pirate',
+  ark: 'pirate',
+  'mo xuan': 'pirate'
+}
+
+export function getClassIcon(className) {
+  if (!className || typeof className !== 'string') return ''
+  const normalized = className.trim().toLowerCase()
+  const slug = normalized.replace(/\s+/g, '_')
+  const directPath = `../assets/images/classes/icon-job-${slug}.gif`
+  if (classIconAssets[directPath]) {
+    return classIconAssets[directPath]
+  }
+  const branch = CLASS_BRANCH_FALLBACK[normalized]
+  if (branch) {
+    return classIconAssets[`../assets/images/classes/icon-job-${branch}.gif`] || ''
+  }
+  return ''
+}
 
 export function getSymbolImage(key) {
   if (!key) return ''
@@ -52,7 +96,8 @@ export function preloadAllAssets() {
     ...Object.values(questAssets),
     ...Object.values(bossAssets),
     ...Object.values(serverIconAssets),
-    ...Object.values(etcAssets)
+    ...Object.values(etcAssets),
+    ...Object.values(classIconAssets)
   ]
 
   const runPreload = () => {

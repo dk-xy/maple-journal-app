@@ -36,9 +36,14 @@ function handleSave() {
       </div>
 
       <div class="character-edit-info">
-        <div class="character-edit-details">
-          <div class="character-name">{{ character.Name }}</div>
-          <div class="character-meta">{{ character.Class }} &bull; Lvl. {{ character.Level }}</div>
+        <div class="character-edit-left">
+          <div v-if="character.Image" class="character-image-container">
+            <img :src="character.Image" :alt="character.Name" class="character-image" loading="lazy" decoding="async" />
+          </div>
+          <div class="character-edit-details">
+            <div class="character-name">{{ character.Name }}</div>
+            <div class="character-meta">{{ character.Class }} &bull; Lvl. {{ character.Level }}</div>
+          </div>
         </div>
         <button class="edit-info-button" @click="showEditModal = true">Edit Character Info</button>
       </div>
@@ -116,13 +121,38 @@ function handleSave() {
 
 .character-edit-info {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
+  gap: 1.5em;
   background-color: var(--elev-1);
   padding: 0.85em 1.25em;
   border-radius: 8px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.character-edit-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+}
+
+.character-image-container {
+  width: 68px;
+  height: 68px;
+  min-width: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.character-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .character-edit-details {

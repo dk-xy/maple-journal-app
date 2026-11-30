@@ -182,7 +182,8 @@ const fetchCharacter = async () => {
       world: selectedServer.value.name
     });
 
-    const url = `/api/lookup?${params}`;
+    const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
+    const url = `${apiBase}/api/lookup?${params}`;
     console.log('Fetching URL:', url);
 
     const response = await fetch(url);
@@ -199,6 +200,9 @@ const fetchCharacter = async () => {
     }
 
     if (!response.ok) {
+      if (response.status === 404 && !parsed) {
+        throw new Error('Lookup endpoint (/api/lookup) not found. Deploy with Vercel/Cloudflare Pages functions or set VITE_API_BASE_URL.')
+      }
       const errMsg = parsed?.error || parsed || raw || `HTTP ${response.status}`
       throw new Error(typeof errMsg === 'string' ? errMsg : JSON.stringify(errMsg))
     }

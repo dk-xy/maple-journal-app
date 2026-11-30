@@ -9,7 +9,8 @@ export async function urlToBase64(url) {
 
   // 1. Try server proxy endpoint if available (bypasses browser CORS)
   try {
-    const proxyRes = await fetch(`/api/image-to-base64?url=${encodeURIComponent(url)}`)
+    const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
+    const proxyRes = await fetch(`${apiBase}/api/image-to-base64?url=${encodeURIComponent(url)}`)
     if (proxyRes.ok) {
       const data = await proxyRes.json()
       if (data && data.base64) {

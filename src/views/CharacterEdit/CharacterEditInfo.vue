@@ -2,6 +2,9 @@
     <div v-if="show" class="modal-overlay" @click.self="close">
       <div class="modal">
         <h2>Edit Character</h2>
+        <div v-if="character.Image" class="modal-character-sprite">
+          <img :src="character.Image" :alt="character.Name" loading="lazy" decoding="async" />
+        </div>
         <form @submit.prevent="handleSave">
           <div class="form-fields">
             <div class="form-field form-field-text">
@@ -210,5 +213,17 @@
   
   input[type=number]::-webkit-inner-spin-button {
     background-color: var(--dark-text);
+  }
+
+  .modal-character-sprite {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.75em;
+  }
+
+  .modal-character-sprite img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
   }
   </style>
